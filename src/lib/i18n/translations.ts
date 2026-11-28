@@ -424,7 +424,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       pickupDesc: 'Direkt an der Theke',
       zonesTag: 'Liefergebiet',
       zonesCount: '9 PLZ-Zonen',
-      zonesMin: 'Ab 15 € Mindestbestellwert',
+      zonesMin: 'Lieferung im Stadtgebiet Mönchengladbach',
       askWhatsapp: 'Frage stellen via WhatsApp →',
     },
     sauce: {
@@ -752,7 +752,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       pickupDesc: 'Directly at our front counter',
       zonesTag: 'Delivery Area',
       zonesCount: '9 Postal Zones',
-      zonesMin: 'Starting at €15 minimum order',
+      zonesMin: 'Delivery within Mönchengladbach',
       askWhatsapp: 'Ask a question via WhatsApp →',
     },
     sauce: {

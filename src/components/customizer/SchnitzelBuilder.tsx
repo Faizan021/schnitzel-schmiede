@@ -14,7 +14,6 @@ import {
   ShoppingBag,
   RotateCcw,
 } from 'lucide-react';
-import { useCart } from '../providers/CartContext';
 import { useLanguage } from '../providers/LanguageContext';
 import {
   MEAT_OPTIONS,
@@ -23,17 +22,12 @@ import {
   SAUCE_OPTIONS,
   SIDE_OPTIONS,
   EXTRA_OPTIONS,
-  SchnitzelConfig,
 } from '@/lib/schemas/configurator';
 import { AllergenKey } from '@/lib/types/menu';
 import { AllergenModal } from '../ui/AllergenModal';
 import { Badge } from '../ui/Badge';
-import confetti from 'canvas-confetti';
-
-const BASE_PRICE = 14.90;
 
 export function SchnitzelBuilder() {
-  const { addCustomSchnitzel } = useCart();
   const { t, lang } = useLanguage();
   const isEn = lang === 'en';
 
@@ -50,20 +44,6 @@ export function SchnitzelBuilder() {
   const [notes, setNotes] = useState('');
   const [isAllergenModalOpen, setIsAllergenModalOpen] = useState(false);
 
-  // Compute live price
-  const totalPrice = useMemo(() => {
-    let sum = BASE_PRICE;
-    sum += MEAT_OPTIONS[selectedMeat].priceDelta;
-    sum += SIZE_OPTIONS[selectedSize].priceDelta;
-    sum += CRUST_OPTIONS[selectedCrust].priceDelta;
-    sum += SAUCE_OPTIONS[selectedSauce].priceDelta;
-    sum += SIDE_OPTIONS[selectedSide].priceDelta;
-    for (const extra of selectedExtras) {
-      sum += EXTRA_OPTIONS[extra].priceDelta;
-    }
-    return Math.round(sum * 100) / 100;
-  }, [selectedMeat, selectedSize, selectedCrust, selectedSauce, selectedSide, selectedExtras]);
-
   // Aggregate allergens for this custom combination
   const activeAllergens = useMemo(() => {
     const set = new Set<AllergenKey>();
@@ -79,35 +59,6 @@ export function SchnitzelBuilder() {
     setSelectedExtras((prev) =>
       prev.includes(extra) ? prev.filter((e) => e !== extra) : [...prev, extra]
     );
-  };
-
-  const handleAddToCart = () => {
-    const config: SchnitzelConfig = {
-      id: `schnitzel-${Date.now()}`,
-      meat: selectedMeat,
-      size: selectedSize,
-      crust: selectedCrust,
-      sauce: selectedSauce,
-      sauceSeparated,
-      side: selectedSide,
-      extras: selectedExtras,
-      specialInstructions: notes.trim() || undefined,
-      unitPrice: totalPrice,
-      allergens: activeAllergens,
-    };
-
-    addCustomSchnitzel(config);
-
-    try {
-      confetti({
-        particleCount: 45,
-        spread: 60,
-        origin: { y: 0.7 },
-        colors: ['#E6B84A', '#FFFFFF'],
-      });
-    } catch {
-      // Ignore
-    }
   };
 
   const resetConfig = () => {
@@ -215,9 +166,7 @@ export function SchnitzelBuilder() {
                           </div>
                           <p className="mt-1 text-xs text-[#C4BFB5]">{opt.description}</p>
                           <div className="mt-3 text-xs font-semibold text-[#E6B84A]">
-                            {opt.priceDelta === 0
-                              ? t.customizer.included
-                              : `+${opt.priceDelta.toFixed(2).replace('.', ',')} €`}
+                            {isSelected ? (isEn ? '✓ Selected' : '✓ Ausgewählt') : (isEn ? 'Select Meat' : 'Fleisch wählen')}
                           </div>
                         </div>
                       );
@@ -249,9 +198,7 @@ export function SchnitzelBuilder() {
                           </div>
                           <p className="mt-1 text-xs text-[#C4BFB5]">{opt.description}</p>
                           <div className="mt-2 text-xs font-semibold text-[#E6B84A]">
-                            {opt.priceDelta === 0
-                              ? t.customizer.standardPortion
-                              : `+${opt.priceDelta.toFixed(2).replace('.', ',')} €`}
+                            {isSelected ? (isEn ? '✓ Selected' : '✓ Ausgewählt') : (isEn ? 'Portion' : 'Portionsgröße')}
                           </div>
                         </div>
                       );
@@ -304,9 +251,7 @@ export function SchnitzelBuilder() {
                           </div>
                           <p className="mt-1 text-xs text-[#C4BFB5]">{opt.description}</p>
                           <div className="mt-3 text-xs font-semibold text-[#E6B84A]">
-                            {opt.priceDelta === 0
-                              ? t.customizer.included
-                              : `+${opt.priceDelta.toFixed(2).replace('.', ',')} €`}
+                            {isSelected ? (isEn ? '✓ Selected' : '✓ Ausgewählt') : (isEn ? 'Select Panade' : 'Panade wählen')}
                           </div>
                         </div>
                       );
@@ -390,9 +335,7 @@ export function SchnitzelBuilder() {
                           </div>
                           <p className="mt-1 text-xs text-[#C4BFB5]">{opt.description}</p>
                           <div className="mt-3 text-xs font-semibold text-[#E6B84A]">
-                            {opt.priceDelta === 0
-                              ? t.customizer.included
-                              : `+${opt.priceDelta.toFixed(2).replace('.', ',')} €`}
+                            {isSelected ? (isEn ? '✓ Selected' : '✓ Ausgewählt') : (isEn ? 'Select Panade' : 'Panade wählen')}
                           </div>
                         </div>
                       );
@@ -448,9 +391,7 @@ export function SchnitzelBuilder() {
                           </div>
                           <p className="mt-1 text-xs text-[#C4BFB5]">{opt.description}</p>
                           <div className="mt-3 text-xs font-semibold text-[#E6B84A]">
-                            {opt.priceDelta === 0
-                              ? t.customizer.included
-                              : `+${opt.priceDelta.toFixed(2).replace('.', ',')} €`}
+                            {isSelected ? (isEn ? '✓ Selected' : '✓ Ausgewählt') : (isEn ? 'Select Panade' : 'Panade wählen')}
                           </div>
                         </div>
                       );
@@ -482,7 +423,7 @@ export function SchnitzelBuilder() {
                             <div className="text-sm font-bold text-[#FDFBF7]">{opt.name}</div>
                             <div className="text-xs text-[#C4BFB5] mt-0.5">{opt.description}</div>
                             <div className="text-xs font-semibold text-[#E6B84A] mt-1.5">
-                              +{opt.priceDelta.toFixed(2).replace('.', ',')} €
+                              {isSelected ? (isEn ? '✓ Selected' : '✓ Hinzugefügt') : (isEn ? 'Optional Extra' : 'Optionales Extra')}
                             </div>
                           </div>
                           <div
@@ -522,13 +463,15 @@ export function SchnitzelBuilder() {
                   >
                     &larr; {t.customizer.backBtn}
                   </button>
-                  <button
-                    onClick={handleAddToCart}
+                  <a
+                    href="https://schnitzel-schmiede-mg.de/bestellen"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="rounded-xl bg-[#E6B84A] px-7 py-3 text-sm font-black text-[#0A0A0C] hover:bg-[#F5C75D] shadow-lg shadow-[#E6B84A]/25 transition-all flex items-center gap-2 cursor-pointer"
                   >
                     <ShoppingBag className="h-4 w-4" />
-                    <span>{t.customizer.addCustomBtn} ({totalPrice.toFixed(2).replace('.', ',')} €)</span>
-                  </button>
+                    <span>{isEn ? 'Order in Online Shop' : 'Jetzt im Online-Shop bestellen'} ↗</span>
+                  </a>
                 </div>
               </motion.div>
             )}
@@ -611,22 +554,24 @@ export function SchnitzelBuilder() {
               </button>
             </div>
 
-            {/* Live Price Display & Add To Cart Button */}
+            {/* Live CTA & Direct Link to Shop */}
             <div className="mt-5 pt-4 border-t border-white/10 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-[#C4BFB5]">{t.customizer.priceIncVat}:</span>
-                <span className="text-2xl font-black font-mono text-[#E6B84A]">
-                  {totalPrice.toFixed(2).replace('.', ',')} €
+                <span className="text-sm font-medium text-[#C4BFB5]">{isEn ? 'Preparation:' : 'Zubereitung:'}</span>
+                <span className="text-xs font-bold text-[#E6B84A]">
+                  {isEn ? 'Fresh Made to Order' : 'Tagesfrisch zubereitet'}
                 </span>
               </div>
 
-              <button
-                onClick={handleAddToCart}
+              <a
+                href="https://schnitzel-schmiede-mg.de/bestellen"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E6B84A] via-[#F5C75D] to-[#E6B84A] py-3.5 text-sm font-black text-[#0A0A0C] shadow-lg shadow-[#E6B84A]/25 hover:shadow-[#E6B84A]/40 transition-all cursor-pointer"
               >
                 <ShoppingBag className="h-4 w-4" />
-                <span>{t.customizer.addCustomBtn}</span>
-              </button>
+                <span>{isEn ? 'Order in Online Shop' : 'Im Online-Shop bestellen'} ↗</span>
+              </a>
             </div>
           </div>
         </div>
