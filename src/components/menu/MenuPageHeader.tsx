@@ -23,16 +23,16 @@ export function MenuPageHeader() {
           : 'Handgefertigt in Mönchengladbach • Reines Butterschmalz • Saucen reisen stets im separaten Glas für maximale Knusprigkeit.'}
       </p>
 
-      {/* Google Order & Phone Call Bar */}
+      {/* Online Webshop Order & Phone Call Bar */}
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <a
-          href="https://www.google.com/search?q=Schnitzel+Schmiede+M%C3%B6nchengladbach+online+bestellen"
+          href="https://www.die-schmiede-mg.de"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-[#d99036] to-[#b45309] hover:from-[#e09b43] hover:to-[#c25c0e] text-white font-black text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all active:scale-95"
         >
           <ShoppingBag className="h-4 w-4" />
-          <span>{isEn ? 'Order via Google' : 'Online bestellen (Google)'}</span>
+          <span>{isEn ? 'Order Online at Webshop' : 'Jetzt online bestellen'}</span>
         </a>
         <a
           href="tel:+4921669786951"

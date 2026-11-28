@@ -157,13 +157,13 @@ export function SchnitzelCompass() {
                 </span>
 
                 <a
-                  href="https://www.google.com/search?q=Schnitzel+Schmiede+M%C3%B6nchengladbach+online+bestellen"
+                  href="https://www.die-schmiede-mg.de"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#d99036] to-[#b45309] hover:from-[#e09b43] hover:to-[#c25c0e] text-white font-black text-xs uppercase tracking-wider transition-all shadow-md active:scale-95 cursor-pointer"
                 >
                   <ShoppingBag className="h-4 w-4" />
-                  <span>{isEn ? 'Order via Google' : 'Bestellen über Google'}</span>
+                  <span>{isEn ? 'Order Online' : 'Online bestellen'}</span>
                 </a>
               </div>
             </SpotlightCard>

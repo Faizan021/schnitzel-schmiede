@@ -119,7 +119,7 @@ export function getRestaurantJsonLd() {
         '@type': 'OrderAction',
         target: {
           '@type': 'EntryPoint',
-          urlTemplate: 'https://www.schnitzelschmiede-mg.de/speisekarte',
+          urlTemplate: 'https://www.die-schmiede-mg.de',
           inLanguage: 'de-DE',
           actionPlatform: [
             'http://schema.org/DesktopWebPlatform',

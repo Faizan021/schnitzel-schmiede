@@ -231,16 +231,16 @@ export function MenuSection() {
                         </span>
                       </button>
 
-                      {/* Google Order Action Button */}
+                      {/* Online Webshop Order Action Button */}
                       <div className="flex items-center gap-2">
                         <a
-                          href="https://www.google.com/search?q=Schnitzel+Schmiede+M%C3%B6nchengladbach+online+bestellen"
+                          href="https://www.die-schmiede-mg.de"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center gap-1.5 rounded-xl bg-[#16202a] hover:bg-[#b45309] text-white px-3.5 py-1.5 text-xs font-bold shadow-sm transition-all active:scale-95 cursor-pointer"
                         >
                           <ShoppingBag className="h-3.5 w-3.5 text-[#d99036]" />
-                          <span>{isEn ? 'Order (Google)' : 'Bestellen (Google)'}</span>
+                          <span>{isEn ? 'Order Online' : 'Online bestellen'}</span>
                         </a>
                       </div>
                     </div>

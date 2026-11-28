@@ -129,15 +129,15 @@ export function FeaturedDishesPreview() {
                     )}
                   </div>
 
-                  {/* Google Online Order Action */}
+                  {/* Online Webshop Order Action */}
                   <a
-                    href="https://www.google.com/search?q=Schnitzel+Schmiede+M%C3%B6nchengladbach+online+bestellen"
+                    href="https://www.die-schmiede-mg.de"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="h-10 px-4 rounded-xl font-black text-xs uppercase tracking-wider flex items-center gap-1.5 bg-gradient-to-r from-[#d99036] to-[#b45309] hover:from-[#e09b43] hover:to-[#c25c0e] text-white shadow-[#d99036]/25 shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-95"
                   >
                     <ShoppingBag className="h-4 w-4" />
-                    <span>{isEn ? 'Order via Google' : 'Bestellen (Google)'}</span>
+                    <span>{isEn ? 'Order Online' : 'Online bestellen'}</span>
                   </a>
                 </div>
               </div>

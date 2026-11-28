@@ -187,16 +187,16 @@ export function Header() {
               <span>{t.nav.bookTable}</span>
             </Link>
 
-            {/* Google Online Order Action Button */}
+            {/* Online Order Webshop Action Button */}
             <a
-              href="https://www.google.com/search?q=Schnitzel+Schmiede+M%C3%B6nchengladbach+online+bestellen"
+              href="https://www.die-schmiede-mg.de"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-gradient-to-r from-[#d99036] to-[#b45309] hover:from-[#e09b43] hover:to-[#c25c0e] px-3 sm:px-4 py-2 text-xs font-black text-white shadow-md shadow-[#d99036]/25 transition-all cursor-pointer active:scale-95 shrink-0"
-              title={isEn ? 'Order online via Google' : 'Online bestellen über Google'}
+              title={isEn ? 'Order online at webshop' : 'Online bestellen im Webshop'}
             >
               <ShoppingBag className="h-4 w-4" />
-              <span className="hidden sm:inline">{isEn ? 'Order via Google' : 'Online bestellen (Google)'}</span>
+              <span className="hidden sm:inline">{isEn ? 'Order Online' : 'Online bestellen'}</span>
               <span className="sm:hidden">{isEn ? 'Order' : 'Bestellen'}</span>
             </a>
 
@@ -241,7 +241,7 @@ export function Header() {
             ))}
 
             <a
-              href="https://www.google.com/search?q=Schnitzel+Schmiede+M%C3%B6nchengladbach+online+bestellen"
+              href="https://www.die-schmiede-mg.de"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
@@ -249,7 +249,7 @@ export function Header() {
             >
               <div className="flex items-center gap-2.5">
                 <ShoppingBag className="h-5 w-5" />
-                <span>{isEn ? 'Order via Google' : 'Online bestellen (Google)'}</span>
+                <span>{isEn ? 'Order Online (Shop)' : 'Online bestellen (Webshop)'}</span>
               </div>
               <span>&rarr;</span>
             </a>

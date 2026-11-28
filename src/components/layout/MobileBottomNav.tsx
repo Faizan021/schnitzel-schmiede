@@ -80,16 +80,16 @@ export function MobileBottomNav() {
           <span className="text-[10px] font-bold mt-0.5 tracking-tight">{isEn ? 'Table' : 'Tisch'}</span>
         </Link>
 
-        {/* Google Online Order Action */}
+        {/* Online Shop Order Action */}
         <a
-          href="https://www.google.com/search?q=Schnitzel+Schmiede+M%C3%B6nchengladbach+online+bestellen"
+          href="https://www.die-schmiede-mg.de"
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-col items-center justify-center min-w-[50px] min-h-[46px] rounded-xl px-1 py-1 text-[#4b3b2f] hover:text-[#16202a] transition-all"
-          aria-label={isEn ? 'Order via Google' : 'Bestellen über Google'}
+          aria-label={isEn ? 'Order Online' : 'Online bestellen'}
         >
           <ShoppingBag className="h-5 w-5 text-[#d99036]" />
-          <span className="text-[10px] font-bold mt-0.5 tracking-tight">{isEn ? 'Google' : 'Bestellen'}</span>
+          <span className="text-[10px] font-bold mt-0.5 tracking-tight">{isEn ? 'Order' : 'Bestellen'}</span>
         </a>
       </div>
     </div>
