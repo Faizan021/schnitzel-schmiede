@@ -5,25 +5,22 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   UtensilsCrossed,
-  Sparkles,
   Calendar,
   ShoppingBag,
   Flame,
   MessageSquare,
 } from 'lucide-react';
-import { useCart } from '../providers/CartContext';
 import { useLanguage } from '../providers/LanguageContext';
 import { getKitchenWhatsAppNumber } from '@/lib/utils/whatsapp';
 
 export function MobileBottomNav() {
   const pathname = usePathname();
-  const { itemCount, openCart } = useCart();
   const { lang } = useLanguage();
   const isEn = lang === 'en';
   const whatsappPhone = getKitchenWhatsAppNumber();
 
   const whatsappUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(
-    '🔥 [SCHNITZEL SCHMIEDE MÖNCHENGLADBACH · Dohler Str. 269]\n\nHallo Schnitzelschmiede, ich möchte gerne eine Frage stellen / bestellen:'
+    '🔥 [SCHNITZEL SCHMIEDE MÖNCHENGLADBACH · Dohler Str. 269]\n\nHallo Schnitzelschmiede, ich möchte gerne eine Frage stellen / einen Tisch reservieren:'
   )}`;
 
   return (
@@ -55,7 +52,7 @@ export function MobileBottomNav() {
           <span className="text-[10px] font-bold mt-0.5 tracking-tight">{isEn ? 'Menu' : 'Menü'}</span>
         </Link>
 
-        {/* Central WhatsApp Action Button (Owner's Top Lead Priority) */}
+        {/* Central WhatsApp Action Button */}
         <a
           href={whatsappUrl}
           target="_blank"
@@ -83,22 +80,17 @@ export function MobileBottomNav() {
           <span className="text-[10px] font-bold mt-0.5 tracking-tight">{isEn ? 'Table' : 'Tisch'}</span>
         </Link>
 
-        {/* Cart Trigger */}
-        <button
-          onClick={openCart}
-          className="relative flex flex-col items-center justify-center min-w-[50px] min-h-[46px] rounded-xl px-1 py-1 text-[#4b3b2f] hover:text-[#16202a] transition-all cursor-pointer"
-          aria-label={isEn ? 'Open Cart' : 'Warenkorb öffnen'}
+        {/* Google Online Order Action */}
+        <a
+          href="https://www.google.com/search?q=Schnitzel+Schmiede+M%C3%B6nchengladbach+online+bestellen"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-col items-center justify-center min-w-[50px] min-h-[46px] rounded-xl px-1 py-1 text-[#4b3b2f] hover:text-[#16202a] transition-all"
+          aria-label={isEn ? 'Order via Google' : 'Bestellen über Google'}
         >
-          <div className="relative">
-            <ShoppingBag className="h-5 w-5" />
-            {itemCount > 0 && (
-              <span className="absolute -top-1.5 -right-2.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#d99036] text-[9px] font-black text-white shadow-sm">
-                {itemCount}
-              </span>
-            )}
-          </div>
-          <span className="text-[10px] font-bold mt-0.5 tracking-tight">{isEn ? 'Cart' : 'Korb'}</span>
-        </button>
+          <ShoppingBag className="h-5 w-5 text-[#d99036]" />
+          <span className="text-[10px] font-bold mt-0.5 tracking-tight">{isEn ? 'Google' : 'Bestellen'}</span>
+        </a>
       </div>
     </div>
   );

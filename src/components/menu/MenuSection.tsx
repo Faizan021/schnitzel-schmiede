@@ -3,22 +3,19 @@
 import React, { useState, useDeferredValue, useMemo } from 'react';
 import {
   Search,
-  Plus,
+  ShoppingBag,
   Info,
-  Check,
   ChefHat,
   SlidersHorizontal,
 } from 'lucide-react';
 import { MENU_ITEMS } from '@/lib/data/menu';
 import { MenuItem, AllergenKey, DietaryTag, MenuItemCategory } from '@/lib/types/menu';
-import { useCart } from '../providers/CartContext';
 import { useLanguage } from '../providers/LanguageContext';
 import { Badge } from '../ui/Badge';
 import { AllergenModal } from '../ui/AllergenModal';
 import { SpotlightCard } from '../ui/SpotlightCard';
 
 export function MenuSection() {
-  const { addStandardItem } = useCart();
   const { t, lang } = useLanguage();
   const isEn = lang === 'en';
 
@@ -27,7 +24,6 @@ export function MenuSection() {
   const deferredSearch = useDeferredValue(searchQuery);
   const [selectedDietary, setSelectedDietary] = useState<DietaryTag | 'all'>('all');
   const [activeAllergenModal, setActiveAllergenModal] = useState<AllergenKey[] | null>(null);
-  const [addedItemNotice, setAddedItemNotice] = useState<string | null>(null);
 
   const categories: { id: string; label: string }[] = [
     { id: 'all', label: t.menu.allDishes },
@@ -74,14 +70,6 @@ export function MenuSection() {
       return true;
     });
   }, [selectedCategory, selectedDietary, deferredSearch]);
-
-  const handleQuickAdd = (item: MenuItem) => {
-    addStandardItem(item);
-    setAddedItemNotice(item.id);
-    setTimeout(() => {
-      setAddedItemNotice(null);
-    }, 1200);
-  };
 
   const isDefaultView = selectedCategory === 'all' && !deferredSearch.trim() && selectedDietary === 'all';
 
@@ -212,9 +200,6 @@ export function MenuSection() {
                         <h3 className="text-base font-bold text-[#16202a] font-serif group-hover:text-[#4b3b2f] transition-colors leading-snug">
                           {displayName}
                         </h3>
-                        <span className="font-serif text-base font-bold text-[#16202a] whitespace-nowrap ml-2">
-                          {dish.price.toFixed(2).replace('.', ',')} €
-                        </span>
                       </div>
 
                       {displaySubtitle && (
@@ -246,24 +231,17 @@ export function MenuSection() {
                         </span>
                       </button>
 
-                      {/* Actions */}
+                      {/* Google Order Action Button */}
                       <div className="flex items-center gap-2">
-                        <button
-                          onClick={() => handleQuickAdd(dish)}
-                          className="flex items-center gap-1.5 rounded-xl bg-[#d99036] hover:bg-[#85b0cb] px-3.5 py-1.5 text-xs font-bold text-[#16202a] shadow-sm transition-all active:scale-95 cursor-pointer"
+                        <a
+                          href="https://www.google.com/search?q=Schnitzel+Schmiede+M%C3%B6nchengladbach+online+bestellen"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1.5 rounded-xl bg-[#16202a] hover:bg-[#b45309] text-white px-3.5 py-1.5 text-xs font-bold shadow-sm transition-all active:scale-95 cursor-pointer"
                         >
-                          {addedItemNotice === dish.id ? (
-                            <>
-                              <Check className="h-3.5 w-3.5" />
-                              <span>{t.menu.addedBtn}</span>
-                            </>
-                          ) : (
-                            <>
-                              <Plus className="h-3.5 w-3.5" />
-                              <span>{t.menu.addToCartBtn}</span>
-                            </>
-                          )}
-                        </button>
+                          <ShoppingBag className="h-3.5 w-3.5 text-[#d99036]" />
+                          <span>{isEn ? 'Order (Google)' : 'Bestellen (Google)'}</span>
+                        </a>
                       </div>
                     </div>
                   </div>

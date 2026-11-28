@@ -3,9 +3,9 @@ import { MenuSection } from '@/components/menu/MenuSection';
 import { MenuPageHeader } from '@/components/menu/MenuPageHeader';
 
 export const metadata = {
-  title: 'Speisekarte & Online Bestellen | Schnitzel Schmiede Mönchengladbach',
+  title: 'Speisekarte | Schnitzel Schmiede Mönchengladbach',
   description:
-    'Entdecken Sie unsere handpanierten Schnitzel, Burger, Loaded Fries und hausgemachten Saucen. Regionale Spezialitäten & Veggie-Optionen. 10% Rabatt bei Selbstabholung.',
+    'Entdecken Sie unsere handpanierten Schnitzel, Burger, Loaded Fries und hausgemachten Saucen. Regionale Spezialitäten & Veggie-Optionen. Online bestellen über Google oder telefonisch.',
 };
 
 export default function SpeisekartePage() {

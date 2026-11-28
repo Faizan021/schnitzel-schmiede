@@ -7,8 +7,6 @@ import { LanguageProvider } from '@/components/providers/LanguageContext';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
-import { CartSlideOver } from '@/components/cart/CartSlideOver';
-import { FloatingWhatsAppFAB } from '@/components/ui/FloatingWhatsAppFAB';
 import { getRestaurantJsonLd } from '@/lib/seo/schema-org';
 
 export const viewport: Viewport = {
@@ -110,8 +108,6 @@ export default function RootLayout({
               <Header />
               <main className="flex-1 min-w-0 max-w-full overflow-x-hidden pb-mobile-safe md:pb-0">{children}</main>
               <Footer />
-              <CartSlideOver />
-              <FloatingWhatsAppFAB />
               <MobileBottomNav />
             </CartProvider>
           </LanguageProvider>

@@ -14,14 +14,12 @@ import {
   MapPin,
   Clock,
 } from 'lucide-react';
-import { useCart } from '../providers/CartContext';
-import { useLanguage } from '../providers/LanguageContext';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
+import { useLanguage } from '../providers/LanguageContext';
 import { getKitchenWhatsAppNumber } from '@/lib/utils/whatsapp';
 
 export function Header() {
   const pathname = usePathname();
-  const { itemCount, openCart } = useCart();
   const { t, lang } = useLanguage();
   const isEn = lang === 'en';
   const whatsappPhone = getKitchenWhatsAppNumber();
@@ -189,20 +187,18 @@ export function Header() {
               <span>{t.nav.bookTable}</span>
             </Link>
 
-            {/* Cart Trigger */}
-            <button
-              onClick={openCart}
-              className="relative flex items-center justify-center h-8 w-8 sm:h-auto sm:w-auto sm:gap-2 rounded-xl bg-[#d99036] sm:px-3.5 sm:py-2 text-xs font-black text-[#16202a] hover:bg-[#e8d5be] shadow-md shadow-[#d99036]/30 transition-all cursor-pointer active:scale-95 border border-white/60 shrink-0"
-              aria-label={t.nav.cart}
+            {/* Google Online Order Action Button */}
+            <a
+              href="https://www.google.com/search?q=Schnitzel+Schmiede+M%C3%B6nchengladbach+online+bestellen"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-gradient-to-r from-[#d99036] to-[#b45309] hover:from-[#e09b43] hover:to-[#c25c0e] px-3 sm:px-4 py-2 text-xs font-black text-white shadow-md shadow-[#d99036]/25 transition-all cursor-pointer active:scale-95 shrink-0"
+              title={isEn ? 'Order online via Google' : 'Online bestellen über Google'}
             >
               <ShoppingBag className="h-4 w-4" />
-              <span className="hidden md:inline">{t.nav.cart}</span>
-              {itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 sm:static flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full bg-[#16202a] text-[9px] sm:text-[10px] font-bold text-white shadow-sm">
-                  {itemCount}
-                </span>
-              )}
-            </button>
+              <span className="hidden sm:inline">{isEn ? 'Order via Google' : 'Online bestellen (Google)'}</span>
+              <span className="sm:hidden">{isEn ? 'Order' : 'Bestellen'}</span>
+            </a>
 
             {/* Mobile Menu Hamburger */}
             <button
@@ -243,6 +239,20 @@ export function Header() {
                 <span className="text-[#4b3b2f]">&rarr;</span>
               </Link>
             ))}
+
+            <a
+              href="https://www.google.com/search?q=Schnitzel+Schmiede+M%C3%B6nchengladbach+online+bestellen"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-xl bg-gradient-to-r from-[#d99036] to-[#b45309] p-4 text-base font-black text-white flex items-center justify-between shadow-md"
+            >
+              <div className="flex items-center gap-2.5">
+                <ShoppingBag className="h-5 w-5" />
+                <span>{isEn ? 'Order via Google' : 'Online bestellen (Google)'}</span>
+              </div>
+              <span>&rarr;</span>
+            </a>
           </div>
 
           {/* Mobile Direct Contact Gateway: WhatsApp & Phone */}

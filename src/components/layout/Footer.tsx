@@ -344,7 +344,7 @@ export function Footer() {
             © 2026 Schnitzelschmiede Mönchengladbach · Inh. Umar Jabbar · Alle Rechte vorbehalten.
           </p>
           <div className="flex items-center gap-4">
-            <span>Alle Preise inkl. MwSt.</span>
+            <span>Echtes Handwerk & Frische</span>
             <span>·</span>
             <span className="text-[#16202a] font-black">Dohler Str. 269 · 41238 Mönchengladbach</span>
           </div>

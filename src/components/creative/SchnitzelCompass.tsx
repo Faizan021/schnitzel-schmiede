@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Compass, Sparkles, Check, Plus, ArrowRight, Flame, Utensils, Heart } from 'lucide-react';
-import { useCart } from '../providers/CartContext';
+import { Compass, Sparkles, ShoppingBag, ArrowRight, Flame, Utensils, Heart } from 'lucide-react';
 import { useLanguage } from '../providers/LanguageContext';
 import { MENU_ITEMS } from '@/lib/data/menu';
 import { MenuItem } from '@/lib/types/menu';
@@ -10,13 +9,11 @@ import confetti from 'canvas-confetti';
 import { SpotlightCard } from '../ui/SpotlightCard';
 
 export function SchnitzelCompass() {
-  const { addStandardItem } = useCart();
   const { lang } = useLanguage();
   const isEn = lang === 'en';
 
   const [portion, setPortion] = useState<'classic' | 'snack' | 'party'>('classic');
   const [flavor, setFlavor] = useState<'lemon' | 'mushroom' | 'pepper' | 'gratinated'>('lemon');
-  const [addedNotice, setAddedNotice] = useState(false);
 
   // Dynamic recommendation resolver
   const matchedDish: MenuItem = React.useMemo(() => {
@@ -40,22 +37,6 @@ export function SchnitzelCompass() {
     if (flavor === 'gratinated') return MENU_ITEMS.find((m) => m.id === 'ueberbacken-broccoli-schinken') || MENU_ITEMS[0];
     return MENU_ITEMS.find((m) => m.id === 'schnitzel-200g-wiener') || MENU_ITEMS[0];
   }, [portion, flavor]);
-
-  const handleAdd = () => {
-    addStandardItem(matchedDish);
-    setAddedNotice(true);
-    try {
-      confetti({
-        particleCount: 50,
-        spread: 55,
-        origin: { y: 0.7 },
-        colors: ['#D4A347', '#E5B24E'],
-      });
-    } catch {
-      // Ignore
-    }
-    setTimeout(() => setAddedNotice(false), 1400);
-  };
 
   return (
     <section className="py-20 bg-gradient-to-b from-[#faf7f2] via-[#f5efe6] to-[#faf7f2] border-t border-[#e8d5be]/70 relative overflow-hidden [contain:paint]">
@@ -171,32 +152,19 @@ export function SchnitzelCompass() {
               </p>
 
               <div className="pt-4 border-t border-[#e8d5be]/70 flex items-center justify-between gap-4">
-                <div>
-                  <span className="text-xs text-[#4b3b2f] block font-bold uppercase tracking-wider">
-                    {isEn ? 'Real Price' : 'Original-Preis'}
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-black font-serif text-[#16202a]">
-                    {matchedDish.price.toFixed(2).replace('.', ',')} €
-                  </span>
-                </div>
+                <span className="text-xs font-mono font-bold text-[#b45309]">
+                  {isEn ? 'Fresh from the Pan' : 'Frisch aus der Pfanne'}
+                </span>
 
-                <button
-                  type="button"
-                  onClick={handleAdd}
+                <a
+                  href="https://www.google.com/search?q=Schnitzel+Schmiede+M%C3%B6nchengladbach+online+bestellen"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#d99036] to-[#b45309] hover:from-[#e09b43] hover:to-[#c25c0e] text-white font-black text-xs uppercase tracking-wider transition-all shadow-md active:scale-95 cursor-pointer"
                 >
-                  {addedNotice ? (
-                    <>
-                      <Check className="h-4 w-4" />
-                      <span>{isEn ? 'Added!' : 'Hinzugefügt!'}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Plus className="h-4 w-4" />
-                      <span>{isEn ? 'Add to Order' : 'Bestellen'}</span>
-                    </>
-                  )}
-                </button>
+                  <ShoppingBag className="h-4 w-4" />
+                  <span>{isEn ? 'Order via Google' : 'Bestellen über Google'}</span>
+                </a>
               </div>
             </SpotlightCard>
           </div>

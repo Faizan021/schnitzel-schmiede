@@ -372,8 +372,8 @@ export function InteractiveSizzleHero() {
               </div>
 
               <div className="text-right shrink-0">
-                <span className="text-xl sm:text-3xl font-black font-mono tracking-tight text-[#ffecd2] drop-shadow">
-                  12,90 €
+                <span className="text-xs sm:text-sm font-black font-mono tracking-tight text-[#ffecd2] drop-shadow">
+                  {isEn ? 'Signature Dish' : 'Meisterstück'}
                 </span>
               </div>
             </div>
@@ -492,14 +492,16 @@ export function InteractiveSizzleHero() {
             ========================================================================= */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
           {/* High-Converting Order Button with Gold Shimmer */}
-          <Link
-            href="/speisekarte"
+          <a
+            href="https://www.google.com/search?q=Schnitzel+Schmiede+M%C3%B6nchengladbach+online+bestellen"
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-[#d99036] via-[#ea8e24] to-[#b45309] hover:from-[#e09b43] hover:to-[#9a3412] text-white font-black text-sm tracking-wider uppercase shadow-xl shadow-[#d99036]/30 transition-all active:scale-95 border-2 border-white cursor-pointer"
             onMouseEnter={playSizzleSound}
           >
             <Bike className="h-5 w-5" />
-            <span>{isEn ? 'ORDER SCHNITZELTAXI' : 'SCHNITZELTAXI BESTELLEN'}</span>
-          </Link>
+            <span>{isEn ? 'ORDER VIA GOOGLE' : 'BESTELLEN ÜBER GOOGLE'}</span>
+          </a>
 
           {/* Explore Menu */}
           <a

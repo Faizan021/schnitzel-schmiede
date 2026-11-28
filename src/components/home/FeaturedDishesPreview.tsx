@@ -17,7 +17,6 @@ import {
 } from 'lucide-react';
 import { MENU_ITEMS } from '@/lib/data/menu';
 import { MenuItem, AllergenKey } from '@/lib/types/menu';
-import { useCart } from '../providers/CartContext';
 import { useLanguage } from '../providers/LanguageContext';
 import { AllergenModal } from '../ui/AllergenModal';
 
@@ -32,32 +31,20 @@ const FEATURED_IDS = [
 ];
 
 export function FeaturedDishesPreview() {
-  const { addStandardItem, openCart, calculations } = useCart();
   const { t, lang } = useLanguage();
   const isEn = lang === 'en';
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
   const [activeAllergenModal, setActiveAllergenModal] = useState<AllergenKey[] | null>(null);
-  const [addedItemNotice, setAddedItemNotice] = useState<MenuItem | null>(null);
 
   const featuredDishes: MenuItem[] = FEATURED_IDS.map(
     (id) => MENU_ITEMS.find((item) => item.id === id)!
   ).filter(Boolean);
-
-  const handleQuickAdd = (item: MenuItem) => {
-    addStandardItem(item);
-    setAddedItemNotice(item);
-    setTimeout(() => {
-      setAddedItemNotice(null);
-    }, 2800);
-  };
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8 relative">
       {/* 6 Curated Dishes Grid with Warm Culinary Radiance */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {featuredDishes.map((item) => {
-          const isAdded = addedItemNotice?.id === item.id;
           const isGladbacher = item.id === 'schnitzel-200g-gladbacher';
           const isWiener = item.id === 'schnitzel-200g-wiener';
           const isGratinated = item.category === 'specials';
@@ -124,90 +111,40 @@ export function FeaturedDishesPreview() {
                   </p>
                 </div>
 
-                {/* Footer of Card: Price & Quick Add */}
-                <div className="pt-5 mt-4 border-t border-[#f5d0a9]/60 flex items-center justify-between">
-                  <div>
-                    <div className="text-[10px] uppercase font-bold text-[#4b3b2f] tracking-wider">
-                      {isEn ? 'Price' : 'Hauspreis'}
-                    </div>
-                    <div className="text-xl font-black text-[#16202a] font-mono tracking-tight">
-                      {item.price.toFixed(2).replace('.', ',')} €
-                    </div>
-                  </div>
-
+                {/* Footer of Card: Allergens & Google Order Action */}
+                <div className="pt-5 mt-4 border-t border-[#f5d0a9]/60 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     {/* Allergen Info Button */}
                     {item.allergens.length > 0 && (
                       <button
                         type="button"
                         onClick={() => setActiveAllergenModal(item.allergens)}
-                        className="h-10 w-10 rounded-xl bg-white border border-[#e8d5be] text-[#4b3b2f] hover:text-[#16202a] hover:bg-[#faf7f2] flex items-center justify-center transition-colors cursor-pointer"
+                        className="h-10 px-3 rounded-xl bg-white border border-[#e8d5be] text-[#4b3b2f] hover:text-[#16202a] hover:bg-[#faf7f2] flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer"
                         title={isEn ? 'Allergen information' : 'Allergene & Inhaltsstoffe'}
                         aria-label="Allergene"
                       >
-                        <Info className="h-4 w-4" />
+                        <Info className="h-3.5 w-3.5" />
+                        <span>Allergene</span>
                       </button>
                     )}
-
-                    {/* Quick Add Button with Rich Warm Butter/Crust Gradient */}
-                    <button
-                      type="button"
-                      onClick={() => handleQuickAdd(item)}
-                      className={`h-10 px-4 rounded-xl font-black text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-md cursor-pointer active:scale-95 ${
-                        isAdded
-                          ? 'bg-emerald-600 text-white shadow-emerald-600/30'
-                          : 'bg-gradient-to-r from-[#d99036] to-[#b45309] hover:from-[#e09b43] hover:to-[#c25c0e] text-white shadow-[#d99036]/25 hover:shadow-lg'
-                      }`}
-                    >
-                      {isAdded ? (
-                        <>
-                          <Check className="h-4 w-4 stroke-[3]" />
-                          <span>{isEn ? 'Added' : 'Im Korb'}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Plus className="h-4 w-4 stroke-[3]" />
-                          <span>{isEn ? 'Add' : 'Bestellen'}</span>
-                        </>
-                      )}
-                    </button>
                   </div>
+
+                  {/* Google Online Order Action */}
+                  <a
+                    href="https://www.google.com/search?q=Schnitzel+Schmiede+M%C3%B6nchengladbach+online+bestellen"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-10 px-4 rounded-xl font-black text-xs uppercase tracking-wider flex items-center gap-1.5 bg-gradient-to-r from-[#d99036] to-[#b45309] hover:from-[#e09b43] hover:to-[#c25c0e] text-white shadow-[#d99036]/25 shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-95"
+                  >
+                    <ShoppingBag className="h-4 w-4" />
+                    <span>{isEn ? 'Order via Google' : 'Bestellen (Google)'}</span>
+                  </a>
                 </div>
               </div>
             </div>
           );
         })}
       </div>
-
-      {/* Floating Instant-Add Micro-Cart Confirmation Toast */}
-      {addedItemNotice && (
-        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 w-[92vw] max-w-md animate-in fade-in slide-in-from-bottom-5 duration-300">
-          <div className="rounded-2xl bg-[#16202a] text-white p-3.5 shadow-2xl border-2 border-[#d99036] flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="h-9 w-9 rounded-xl bg-[#d99036] text-white flex items-center justify-center shrink-0 font-bold">
-                <Check className="h-5 w-5 stroke-[3]" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs font-bold text-[#ffecd2] truncate">
-                  {isEn ? 'Added to order:' : 'Zur Bestellung hinzugefügt:'}
-                </p>
-                <p className="text-xs font-extrabold text-white truncate">
-                  {isEn ? addedItemNotice.nameEn || addedItemNotice.name : addedItemNotice.name}
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={openCart}
-              className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#d99036] to-[#b45309] text-white text-xs font-black uppercase tracking-wider hover:from-[#e09b43] hover:to-[#c25c0e] shadow-md transition-all active:scale-95 cursor-pointer"
-            >
-              <ShoppingBag className="h-3.5 w-3.5" />
-              <span>{isEn ? 'Open Cart' : 'Warenkorb'} ({calculations.total.toFixed(2).replace('.', ',')} €)</span>
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* Prominent High-Converting Call-To-Action Banner (UX/UI Best Practice) */}
       <div className="mt-12 rounded-3xl bg-gradient-to-r from-white/95 via-[#fffdfa]/95 to-white/95 backdrop-blur-xl border border-[#e8d5be] p-6 sm:p-10 shadow-[0_20px_50px_rgba(217,144,54,0.09)]">

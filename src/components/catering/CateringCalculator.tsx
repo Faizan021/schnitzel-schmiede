@@ -135,8 +135,7 @@ export function CateringCalculator() {
       '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
       `Event-Art: ${eventType === 'company' ? 'Firmenfeier' : eventType === 'birthday' ? 'Geburtstag' : 'Vereins-/Sportfeier'}`,
       `Gästeanzahl: *${guests} Personen*`,
-      `Gewähltes Paket: *${isEn ? currentPkg.nameEn : currentPkg.name}* (${currentPkg.pricePerPerson.toFixed(2).replace('.', ',')} € p.P.)`,
-      `Geschätztes Budget: *ca. ${totalEstimate.toFixed(2).replace('.', ',')} € netto*`,
+      `Gewähltes Paket: *${isEn ? currentPkg.nameEn : currentPkg.name}*`,
       `Wunschdatum: ${date || (isEn ? 'Still flexible' : 'Noch flexibel')}`,
       `Veranstaltungsort: ${city}`,
       '',
@@ -279,9 +278,8 @@ export function CateringCalculator() {
                           <p className="text-xs text-[#163044] font-semibold mt-0.5">{subtitle}</p>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="font-mono text-base sm:text-lg font-black text-[#16202a]">
-                            {pkg.pricePerPerson.toFixed(2).replace('.', ',')} €{' '}
-                            <span className="text-[11px] text-[#163044] font-medium">{t.catering.perPerson}</span>
+                          <span className="font-mono text-xs sm:text-sm font-bold text-[#b45309]">
+                            {isEn ? 'On Request' : 'Auf Anfrage'}
                           </span>
                         </div>
                       </div>
@@ -310,11 +308,11 @@ export function CateringCalculator() {
             </span>
             <div className="mt-2 flex items-baseline justify-between border-b border-[#e8d5be]/60 pb-4">
               <div>
-                <span className="text-2xl sm:text-3xl font-black font-mono text-[#16202a]">
-                  ca. {totalEstimate.toFixed(2).replace('.', ',')} €
+                <span className="text-xl sm:text-2xl font-black font-serif text-[#16202a]">
+                  {isEn ? 'Custom Catering Offer' : 'Individuelles Angebot'}
                 </span>
                 <span className="block text-[11px] text-[#4b3b2f]">
-                  ({guests} x {currentPkg.pricePerPerson.toFixed(2).replace('.', ',')} € {isEn ? 'plus VAT' : 'zzgl. ges. MwSt.'})
+                  {isEn ? `Tailored for ${guests} guests & your event` : `Passgenau kalkuliert für ${guests} Gäste & Ihren Anlass`}
                 </span>
               </div>
             </div>

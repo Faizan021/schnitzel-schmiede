@@ -16,7 +16,7 @@ export function PartyCelebrationChapter() {
       id: 'party-10',
       title: isEn ? 'Small Schnitzel Party (10 Schnitzels)' : 'Kleine Schnitzelparty (10 Schnitzel)',
       people: isEn ? '5 – 8 People' : 'Für 5 bis 8 Personen',
-      price: '89,90 €',
+      price: isEn ? 'On Request' : 'Auf Anfrage',
       features: [
         isEn ? '10 Schnitzels of your choice (Pork / Turkey / Veal)' : '10 Schnitzel nach Wahl (Schwein / Pute / Kalb)',
         isEn ? 'Generous portions of crispy sides (Fries / Croquettes)' : 'Große Portionen Beilagen nach Wahl (Pommes / Kroketten)',
@@ -29,7 +29,7 @@ export function PartyCelebrationChapter() {
       id: 'party-20',
       title: isEn ? 'Medium Schnitzel Party (20 Schnitzels)' : 'Mittlere Schnitzelparty (20 Schnitzel)',
       people: isEn ? '12 – 18 People' : 'Für 12 bis 18 Personen',
-      price: '169,90 €',
+      price: isEn ? 'On Request' : 'Auf Anfrage',
       features: [
         isEn ? '20 Schnitzels of your choice freshly fried' : '20 knusprige Schnitzel frisch ausgebacken',
         isEn ? 'Assorted platters of sides & roasted potatoes' : 'Große Platten an Beilagen & Oma\'s Bratkartoffeln',
@@ -42,7 +42,7 @@ export function PartyCelebrationChapter() {
       id: 'party-40',
       title: isEn ? 'Grand Schnitzel Party (40 Schnitzels)' : 'Große Schnitzelparty (40 Schnitzel)',
       people: isEn ? '25 – 40 People' : 'Für 25 bis 40 Personen',
-      price: '319,90 €',
+      price: isEn ? 'On Request' : 'Auf Anfrage',
       features: [
         isEn ? '40 Golden souffléed craft schnitzels' : '40 goldbraun soufflierte Schnitzel nach Wahl',
         isEn ? 'Mega platters of rustic fries, croquettes & potatoes' : 'Riesige Platten an Pommes, Kroketten & Bratkartoffeln',
@@ -116,7 +116,7 @@ export function PartyCelebrationChapter() {
                   {pkg.title}
                 </h3>
 
-                <div className="font-serif text-3xl font-black text-[#16202a] mb-6">
+                <div className="font-serif text-2xl font-bold text-[#b45309] mb-6">
                   {pkg.price}
                 </div>
 

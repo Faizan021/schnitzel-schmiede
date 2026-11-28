@@ -213,7 +213,7 @@ export function BentoCraftGrid() {
               <div className="space-y-2 text-xs">
                 <div className="p-2.5 rounded-lg bg-white border border-[#e8d5be] flex items-center justify-between">
                   <div>
-                    <span className="font-bold text-[#16202a] block">Schmiede-Rahm (+4.80 €)</span>
+                    <span className="font-bold text-[#16202a] block">Schmiede-Rahmsauce</span>
                     <span className="text-[11px] text-[#4b3b2f]">Pfifferlinge & Waldpilze</span>
                   </div>
                   <span className="text-[11px] font-mono text-[#b45309] font-bold bg-[#ffedd5] px-2 py-0.5 rounded border border-[#fed7aa]">
