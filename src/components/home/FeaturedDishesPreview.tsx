@@ -131,7 +131,7 @@ export function FeaturedDishesPreview() {
 
                   {/* Online Webshop Order Action */}
                   <a
-                    href="https://www.die-schmiede-mg.de"
+                    href="https://schnitzel-schmiede-mg.de/bestellen"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="h-10 px-4 rounded-xl font-black text-xs uppercase tracking-wider flex items-center gap-1.5 bg-gradient-to-r from-[#d99036] to-[#b45309] hover:from-[#e09b43] hover:to-[#c25c0e] text-white shadow-[#d99036]/25 shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-95"

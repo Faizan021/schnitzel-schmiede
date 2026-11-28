@@ -493,7 +493,7 @@ export function InteractiveSizzleHero() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
           {/* High-Converting Order Button with Gold Shimmer */}
           <a
-            href="https://www.die-schmiede-mg.de"
+            href="https://schnitzel-schmiede-mg.de/bestellen"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-[#d99036] via-[#ea8e24] to-[#b45309] hover:from-[#e09b43] hover:to-[#9a3412] text-white font-black text-sm tracking-wider uppercase shadow-xl shadow-[#d99036]/30 transition-all active:scale-95 border-2 border-white cursor-pointer"

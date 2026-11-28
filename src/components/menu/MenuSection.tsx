@@ -234,7 +234,7 @@ export function MenuSection() {
                       {/* Online Webshop Order Action Button */}
                       <div className="flex items-center gap-2">
                         <a
-                          href="https://www.die-schmiede-mg.de"
+                          href="https://schnitzel-schmiede-mg.de/bestellen"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center gap-1.5 rounded-xl bg-[#16202a] hover:bg-[#b45309] text-white px-3.5 py-1.5 text-xs font-bold shadow-sm transition-all active:scale-95 cursor-pointer"

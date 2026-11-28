@@ -157,7 +157,7 @@ export function SchnitzelCompass() {
                 </span>
 
                 <a
-                  href="https://www.die-schmiede-mg.de"
+                  href="https://schnitzel-schmiede-mg.de/bestellen"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#d99036] to-[#b45309] hover:from-[#e09b43] hover:to-[#c25c0e] text-white font-black text-xs uppercase tracking-wider transition-all shadow-md active:scale-95 cursor-pointer"

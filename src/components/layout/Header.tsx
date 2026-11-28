@@ -189,7 +189,7 @@ export function Header() {
 
             {/* Online Order Webshop Action Button */}
             <a
-              href="https://www.die-schmiede-mg.de"
+              href="https://schnitzel-schmiede-mg.de/bestellen"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-gradient-to-r from-[#d99036] to-[#b45309] hover:from-[#e09b43] hover:to-[#c25c0e] px-3 sm:px-4 py-2 text-xs font-black text-white shadow-md shadow-[#d99036]/25 transition-all cursor-pointer active:scale-95 shrink-0"
@@ -241,7 +241,7 @@ export function Header() {
             ))}
 
             <a
-              href="https://www.die-schmiede-mg.de"
+              href="https://schnitzel-schmiede-mg.de/bestellen"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}

@@ -82,7 +82,7 @@ export function MobileBottomNav() {
 
         {/* Online Shop Order Action */}
         <a
-          href="https://www.die-schmiede-mg.de"
+          href="https://schnitzel-schmiede-mg.de/bestellen"
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-col items-center justify-center min-w-[50px] min-h-[46px] rounded-xl px-1 py-1 text-[#4b3b2f] hover:text-[#16202a] transition-all"

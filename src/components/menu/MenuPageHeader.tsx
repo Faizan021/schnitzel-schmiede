@@ -26,7 +26,7 @@ export function MenuPageHeader() {
       {/* Online Webshop Order & Phone Call Bar */}
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <a
-          href="https://www.die-schmiede-mg.de"
+          href="https://schnitzel-schmiede-mg.de/bestellen"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-[#d99036] to-[#b45309] hover:from-[#e09b43] hover:to-[#c25c0e] text-white font-black text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all active:scale-95"
