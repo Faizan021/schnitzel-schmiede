@@ -8,6 +8,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { getRestaurantJsonLd } from '@/lib/seo/schema-org';
+import { Analytics } from '@vercel/analytics/next';
 
 export const viewport: Viewport = {
   themeColor: '#faf7f2',
@@ -112,6 +113,7 @@ export default function RootLayout({
             </CartProvider>
           </LanguageProvider>
         </SmoothScrollProvider>
+        <Analytics />
       </body>
     </html>
   );
